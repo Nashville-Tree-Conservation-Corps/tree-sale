@@ -26,6 +26,7 @@ export const NavBar = () => {
                 <li><NavLink to='/pending'>Pending</NavLink></li>
                 <li><NavLink to='/fulfilled'>Fulfilled</NavLink></li>
                 <li><NavLink to='/sales'>Sales</NavLink></li>
+                <li><NavLink to='/financials'>Financials</NavLink></li>
                 <li><button className="sign-out" onClick={handleSignOut}>Sign Out</button></li>
             </ul>
         </nav>

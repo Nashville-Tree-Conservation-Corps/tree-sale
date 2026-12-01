@@ -4,6 +4,7 @@ import { NavBar } from "./components/Nav/NavBar"
 import { AllOrders } from "./components/Orders/AllOrders"
 import { OrderDetails } from "./components/Orders/orderDetails"
 import { Sales } from "./components/Orders/Sales"
+import { Financials } from "./components/Orders/Financials"
 import { Authorized } from "./components/Auth/Authorized"
 import { Login } from "./components/Auth/Login"
 import { PendingAccess } from "./components/Auth/PendingAccess"
@@ -29,6 +30,7 @@ export const App = () => {
         <Route path="fulfilled" element={<AllOrders statusFilter="FULFILLED" pageTitle="Fulfilled Orders" />} />
         <Route path="order/:orderId" element={<OrderDetails />} />
         <Route path="sales" element={<Sales />} />
+        <Route path="financials" element={<Financials />} />
       </Route>
     </Routes>
     )

@@ -52,6 +52,10 @@ export const getSalesData = (season) => {
     return authFetch(season ? `/api/sales?season=${season}` : "/api/sales")
 }
 
+export const getFinancials = (season) => {
+    return authFetch(season ? `/api/financials?season=${season}` : "/api/financials")
+}
+
 export const setCalled811 = (orderId, called) => {
     return authFetch(`/api/orders/${orderId}/811`, { method: "PUT", body: { called } })
 }
