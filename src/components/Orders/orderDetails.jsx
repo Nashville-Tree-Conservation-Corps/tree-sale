@@ -5,6 +5,7 @@ import { useState, useEffect } from "react"
 import { useParams, Link } from "react-router-dom"
 import { StatusBadge } from "./StatusBadge"
 import { SproutIcon } from "./SproutIcon"
+import { PrintSheet } from "./PrintSheet"
 import { currentSeason, seasonOf } from "../../services/season"
 import { formatPhone, telHref } from "../../services/phone"
 
@@ -86,7 +87,7 @@ export const OrderDetails = () => {
     const guardCount = unfulfilledOrders.reduce((sum, o) => sum + (o.guardQuantity ?? 0), 0)
 
     return (
-        <section className="app-container order-details">
+        <section className="app-container order-details has-print-sheet">
             <div className="order-details-header">
                 <div className="order-details-title">
                     <h2 className="page-header">Order Details</h2>
@@ -105,7 +106,10 @@ export const OrderDetails = () => {
                         )}
                     </button>
                 </div>
-                <button className="edit-btn">Edit</button>
+                <div className="order-details-actions">
+                    <button type="button" className="print-btn" onClick={() => window.print()}>Print ticket</button>
+                    <button className="edit-btn">Edit</button>
+                </div>
             </div>
 
             <div className="stat-tiles">
@@ -191,6 +195,8 @@ export const OrderDetails = () => {
                     ))}
                 </div>
             )}
+
+            <PrintSheet orders={[order]} title={`Order #${order.orderNumber}`} byZip={false} onePerPage />
         </section>
     )
 }

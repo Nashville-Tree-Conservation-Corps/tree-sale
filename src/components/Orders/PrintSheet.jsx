@@ -19,8 +19,13 @@ const Box = ({ checked }) => <span className="print-box">{checked ? "☑" : "☐
 
 // A plain, ink-friendly list of orders for the planter. Hidden on screen and
 // shown only when printing (see the @media print rules in Orders.css).
-export const PrintSheet = ({ orders, title }) => {
-    const groups = groupByZip(orders)
+//
+// byZip groups orders under zip code headings (batch list). onePerPage instead
+// prints each order as its own ticket on its own page.
+export const PrintSheet = ({ orders, title, byZip = true, onePerPage = false }) => {
+    const groups = byZip && !onePerPage
+        ? groupByZip(orders)
+        : [[null, [...orders].sort(byZipThenStreet)]]
 
     return (
         <section className="print-sheet" aria-label="Printable orders">
@@ -30,13 +35,13 @@ export const PrintSheet = ({ orders, title }) => {
             </header>
 
             {groups.map(([zip, zipOrders]) => (
-                <div key={zip} className="print-zip-group">
-                    <h2 className="print-zip">{zip} <span>({zipOrders.length})</span></h2>
+                <div key={zip ?? "all"} className="print-zip-group">
+                    {zip && <h2 className="print-zip">{zip} <span>({zipOrders.length})</span></h2>}
 
                     {zipOrders.map(order => {
                         const trees = order.items.filter(item => item.kind === "tree")
                         return (
-                            <article key={order.id} className="print-order">
+                            <article key={order.id} className={`print-order${onePerPage ? " print-ticket" : ""}`}>
                                 <div className="print-order-top">
                                     <strong>#{order.orderNumber} · {order.customerName}</strong>
                                     <span>
@@ -57,6 +62,7 @@ export const PrintSheet = ({ orders, title }) => {
                                     {order.guardQuantity > 0 && <li>{order.guardQuantity} × tree guard{order.guardQuantity === 1 ? "" : "s"}</li>}
                                 </ul>
                                 {order.includesPlanting && <div className="print-planting">Planting requested</div>}
+                                {order.notes && order.notes !== "No notes" && <div className="print-notes">Notes: {order.notes}</div>}
                             </article>
                         )
                     })}

@@ -37,6 +37,7 @@ export const AllOrders = ({ statusFilter, pageTitle }) => {
     const [seasonOption, setSeasonOption] = useState(null)
     const [sortOption, setSortOption] = useState("newest")
     const [zipOption, setZipOption] = useState("all")
+    const [onePerPage, setOnePerPage] = useState(false)
 
     useEffect(() => {
         setError(null)
@@ -91,7 +92,7 @@ export const AllOrders = ({ statusFilter, pageTitle }) => {
     const printTitle = `Pending Orders${seasonOption ? ` · ${seasonOption}` : ""}${activeZip !== "all" ? ` · ${activeZip}` : " · All zip codes"}`
 
     return (
-    <div className="app-container">
+    <div className={`app-container${statusFilter === "PENDING" ? " has-print-sheet" : ""}`}>
         <PageTitle>Tree Sale</PageTitle>
 
         <div className="controls-row">
@@ -152,6 +153,17 @@ export const AllOrders = ({ statusFilter, pageTitle }) => {
                 <SearchBar setSearchTerm={setSearchTerm} />
 
                 {statusFilter === "PENDING" && (
+                    <label className="print-option">
+                        <input
+                            type="checkbox"
+                            checked={onePerPage}
+                            onChange={(event) => setOnePerPage(event.target.checked)}
+                        />
+                        One order per page
+                    </label>
+                )}
+
+                {statusFilter === "PENDING" && (
                     <button
                         type="button"
                         className="print-btn"
@@ -187,6 +199,6 @@ export const AllOrders = ({ statusFilter, pageTitle }) => {
             ))}
         </div>
 
-        {statusFilter === "PENDING" && <PrintSheet orders={filteredOrders} title={printTitle} />}
+        {statusFilter === "PENDING" && <PrintSheet orders={filteredOrders} title={printTitle} onePerPage={onePerPage} />}
     </div>
 )}
