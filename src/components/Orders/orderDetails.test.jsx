@@ -138,3 +138,34 @@ describe("OrderDetails size variations", () => {
         expect(screen.getAllByText("Note: Back yard")).toHaveLength(2)
     })
 })
+
+describe("OrderDetails printing", () => {
+    beforeEach(() => {
+        getOrderById.mockResolvedValue({ ...testOrder, notes: "Gate code 1234", phone: "6155550123" })
+        getOrdersByCustomer.mockResolvedValue([])
+        window.print = vi.fn()
+    })
+
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    it("prints a ticket for this order only", async () => {
+        renderDetails()
+
+        fireEvent.click(await screen.findByRole("button", { name: /print ticket/i }))
+
+        expect(window.print).toHaveBeenCalled()
+        const sheet = screen.getByLabelText("Printable orders", { selector: "section" })
+        expect(sheet.querySelectorAll(".print-ticket")).toHaveLength(1)
+        expect(sheet).toHaveTextContent("Gate code 1234")
+        expect(sheet).toHaveTextContent("(615) 555-0123")
+    })
+
+    it("only hides the page for print when the ticket is there", async () => {
+        renderDetails()
+        await screen.findByRole("button", { name: /print ticket/i })
+
+        expect(document.querySelector(".order-details")).toHaveClass("has-print-sheet")
+    })
+})

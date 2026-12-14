@@ -123,4 +123,22 @@ describe("AllOrders zip filter and printing", () => {
         await screen.findAllByText(/Customer/)
         expect(screen.queryByRole("button", { name: "Print" })).not.toBeInTheDocument()
     })
+
+    it("prints each order on its own page when asked", async () => {
+        const user = userEvent.setup()
+        renderPending()
+        const sheet = await screen.findByLabelText("Printable orders", { selector: "section" })
+        expect(sheet.querySelector(".print-ticket")).toBeNull()
+
+        await user.click(screen.getByLabelText("One order per page"))
+
+        expect(sheet.querySelectorAll(".print-ticket")).toHaveLength(3)
+        expect(within(sheet).queryByRole("heading", { name: /^37206/ })).not.toBeInTheDocument()
+    })
+
+    it("only hides the rest of the page for printing where there is a sheet", async () => {
+        renderPending()
+        await screen.findByLabelText("Printable orders", { selector: "section" })
+        expect(document.querySelector(".app-container")).toHaveClass("has-print-sheet")
+    })
 })

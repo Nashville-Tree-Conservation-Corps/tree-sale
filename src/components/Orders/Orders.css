@@ -619,9 +619,13 @@
 }
 
 @media print {
-    /* Print only the sheet: hide the nav and everything else on the page */
-    .navbar,
-    .app-container > :not(.print-sheet) {
+    .navbar {
+        display: none !important;
+    }
+
+    /* On pages with a print sheet, print only the sheet. Other pages print
+       as they look on screen. */
+    .app-container.has-print-sheet > :not(.print-sheet) {
         display: none !important;
     }
 
@@ -699,6 +703,22 @@
     .print-box {
         font-size: 13pt;
     }
+
+    .print-notes {
+        margin-top: 4px;
+    }
+
+    /* One order per page, bigger type: a ticket the planter can carry */
+    .print-ticket {
+        break-after: page;
+        padding: 0;
+        border-bottom: none;
+        font-size: 14pt;
+    }
+
+    .print-ticket:last-child {
+        break-after: auto;
+    }
 }
 
 /* ---- Financials ---- */
@@ -738,4 +758,17 @@
 .financials-table th:first-child {
     text-align: left;
     font-weight: 600;
+}
+
+.print-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+}
+
+.order-details-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
